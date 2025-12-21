@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Coaching - Transform Your Leadership</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+            color: white;
+            padding: 120px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: drift 20s linear infinite;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .tagline {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-primary {
+            display: inline-block;
+            background: white;
+            color: #1e3c72;
+            padding: 18px 45px;
+            font-size: 1.2em;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            background: #f0f0f0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .value-prop {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .value-prop h2 {
+            font-size: 2.5em;
+            color: #1e3c72;
+            margin-bottom: 20px;
+        }
+
+        .value-prop p {
+            font-size: 1.2em;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(30,60,114,0.15);
+            border-color: #7e22ce;
+        }
+
+        .benefit-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.5em;
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+
+        .benefit-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .pricing-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
+            padding: 80px 20px;
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .pricing-header h2 {
+            font-size: 2.5em;
+            color: #1e3c72;
+            margin-bottom: 20px;
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card.featured {
+            border: 3px solid #7e22ce;
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured::before {
+            content: 'MOST POPULAR';
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: #7e22ce;
+            color: white;
+            padding: 5px 40px;
+            font-size: 0.75em;
+            font-weight: 700;
+            transform: rotate(45deg);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .pricing-card h3 {
+            font-size: 1.8em;
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 3em;
+            color: #7e22ce;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+
+        .price-note {
+            color: #999;
+            font-size: 0.9em;
+            margin-bottom: 30px;
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .features-list li {
+            padding: 12px 0;
+            color: #666;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .features-list li:before {
+            content: '✓';
+            color: #7e22ce;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #1e3c72, #7e22ce);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(126,34,206,0.3);
+        }
+
+        .testimonial-section {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .testimonial {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 40px;
+            background: #f9fafb;
+            border-radius: 20px;
+            border-left: 5px solid #7e22ce;
+        }
+
+        .testimonial-text {
+            font-size: 1.3em;
+            font-style: italic;
+            color: #444;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: #1e3c72;
+        }
+
+        .footer-cta {
+            background: linear-gradient(135deg, #1e3c72 0%, #7e22ce 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .footer-cta h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+
+            .tagline {
+                font-size: 1.2em;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Elevate Your Leadership</h1>
+            <p class="tagline">Transform challenges into breakthroughs with personalized executive coaching</p>
+            <a href="#pricing" class="cta-primary">Start Your Journey</a>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="value-prop">
+            <h2>Unlock Your Full Potential</h2>
+            <p>As an executive, you face complex challenges that require more than just experience—they demand strategic insight, emotional intelligence, and decisive action. I partner with senior leaders to accelerate growth, enhance performance, and create lasting impact.</p>
+        </div>
+
+        <div class="benefits">
+            <div class="benefit-card">
+                <div class="benefit-icon">🎯</div>
+                <h3>Strategic Clarity</h3>
+                <p>Cut through complexity and gain crystal-clear focus on what truly matters. Develop actionable strategies that align with your vision and drive measurable results.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">🚀</div>
+                <h3>Accelerated Growth</h3>
+                <p>Fast-track your leadership development with proven frameworks and personalized guidance. Navigate transitions confidently and expand your sphere of influence.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">💡</div>
+                <h3>Enhanced Decision-Making</h3>
+                <p>Strengthen your executive presence and decision-making capabilities. Develop the confidence to make bold moves while managing risk effectively.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">🤝</div>
+                <h3>Team & Culture Impact</h3>
+                <p>Build high-performing teams and foster a culture of excellence. Learn to inspire, motivate, and lead through change with authenticity and purpose.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">⚖️</div>
+                <h3>Work-Life Integration</h3>
+                <p>Achieve sustainable success without burnout. Create strategies that honor your personal values while delivering professional excellence.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">🎓</div>
+                <h3>Personalized Approach</h3>
+                <p>Every leader is unique. Receive customized coaching that addresses your specific challenges, goals, and organizational context.</p>
+            </div>
+        </div>
+    </div>
+
+    <section class="pricing-section" id="pricing">
+        <div class="pricing-header">
+            <h2>Choose Your Coaching Journey</h2>
+            <p style="font-size: 1.1em; color: #666; max-width: 600px; margin: 0 auto;">Whether you're exploring coaching or ready to commit to transformation, there's an option designed for you.</p>
+        </div>
+
+        <div class="pricing-cards">
+            <div class="pricing-card">
+                <h3>Discovery Call</h3>
+                <div class="price">Free</div>
+                <p class="price-note">30-minute consultation</p>
+                <ul class="features-list">
+                    <li>Discuss your challenges</li>
+                    <li>Explore coaching fit</li>
+                    <li>Define potential goals</li>
+                    <li>No obligation</li>
+                </ul>
+                <a href="#" class="cta-button" onclick="bookSession('discovery'); return false;">Schedule Free Call</a>
+            </div>
+
+            <div class="pricing-card">
+                <h3>Single Session</h3>
+                <div class="price">$350</div>
+                <p class="price-note">per hour</p>
+                <ul class="features-list">
+                    <li>One-on-one coaching</li>
+                    <li>Focused problem-solving</li>
+                    <li>Actionable insights</li>
+                    <li>Follow-up resources</li>
+                    <li>Perfect for specific challenges</li>
+                </ul>
+                <a href="#" class="cta-button" onclick="bookSession('single'); return false;">Book Single Session</a>
+            </div>
+
+            <div class="pricing-card featured">
+                <h3>Transformation Package</h3>
+                <div class="price">$2,800</div>
+                <p class="price-note">10 sessions | Save $700</p>
+                <ul class="features-list">
+                    <li>10 hours of coaching</li>
+                    <li>Comprehensive assessment</li>
+                    <li>Custom development plan</li>
+                    <li>Email support between sessions</li>
+                    <li>Progress tracking & accountability</li>
+                    <li>Resource library access</li>
+                </ul>
+                <a href="#" class="cta-button" onclick="bookSession('package'); return false;">Start Transformation</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonial-section">
+        <div class="container">
+            <div class="testimonial">
+                <p class="testimonial-text">"The coaching experience was transformational. Within three months, I gained clarity on my leadership style, rebuilt trust with my team, and successfully navigated the most challenging restructuring of my career. The ROI has been immeasurable."</p>
+                <p class="testimonial-author">— Sarah Chen, VP of Operations, Fortune 500 Technology Company</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="footer-cta">
+        <h2>Ready to Transform Your Leadership?</h2>
+        <p style="font-size: 1.2em; margin-bottom: 40px; opacity: 0.95;">Let's have a conversation about your goals and how coaching can help you achieve them.</p>
+        <a href="#pricing" class="cta-primary">Get Started Today</a>
+    </section>
+
+    <script>
+        function bookSession(type) {
+            const messages = {
+                discovery: 'Thank you for your interest in a free discovery call! In a real implementation, this would open a calendar scheduling tool (like Calendly) or contact form.',
+                single: 'Ready to book a single session! In a real implementation, this would connect to your booking and payment system.',
+                package: 'Excellent choice! The Transformation Package offers the best value. In a real implementation, this would direct you to checkout.'
+            };
+            
+            alert(messages[type] + '\n\nFor now, you can integrate with:\n• Calendly for scheduling\n• Stripe for payments\n• Your preferred booking system');
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add intersection observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.benefit-card, .pricing-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
