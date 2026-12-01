@@ -1,508 +1,236 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Executive Coaching - Transform Your Leadership</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            overflow-x: hidden;
-        }
-
-        .hero {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
-            color: white;
-            padding: 120px 20px 80px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
-            background-size: 50px 50px;
-            animation: drift 20s linear infinite;
-        }
-
-        @keyframes drift {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(50px, 50px); }
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        h1 {
-            font-size: 3.5em;
-            margin-bottom: 20px;
-            font-weight: 700;
-            animation: fadeInUp 0.8s ease-out;
-        }
-
-        .tagline {
-            font-size: 1.5em;
-            margin-bottom: 40px;
-            opacity: 0.95;
-            animation: fadeInUp 0.8s ease-out 0.2s both;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .cta-primary {
-            display: inline-block;
-            background: white;
-            color: #1e3c72;
-            padding: 18px 45px;
-            font-size: 1.2em;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            animation: fadeInUp 0.8s ease-out 0.4s both;
-        }
-
-        .cta-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
-            background: #f0f0f0;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 80px 20px;
-        }
-
-        .value-prop {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .value-prop h2 {
-            font-size: 2.5em;
-            color: #1e3c72;
-            margin-bottom: 20px;
-        }
-
-        .value-prop p {
-            font-size: 1.2em;
-            color: #666;
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .benefits {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
-            margin-top: 60px;
-        }
-
-        .benefit-card {
-            background: white;
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-        }
-
-        .benefit-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(30,60,114,0.15);
-            border-color: #7e22ce;
-        }
-
-        .benefit-icon {
-            font-size: 3em;
-            margin-bottom: 20px;
-        }
-
-        .benefit-card h3 {
-            font-size: 1.5em;
-            color: #1e3c72;
-            margin-bottom: 15px;
-        }
-
-        .benefit-card p {
-            color: #666;
-            line-height: 1.8;
-        }
-
-        .pricing-section {
-            background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
-            padding: 80px 20px;
-        }
-
-        .pricing-header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .pricing-header h2 {
-            font-size: 2.5em;
-            color: #1e3c72;
-            margin-bottom: 20px;
-        }
-
-        .pricing-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .pricing-card {
-            background: white;
-            border-radius: 20px;
-            padding: 40px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .pricing-card.featured {
-            border: 3px solid #7e22ce;
-            transform: scale(1.05);
-        }
-
-        .pricing-card.featured::before {
-            content: 'MOST POPULAR';
-            position: absolute;
-            top: 20px;
-            right: -35px;
-            background: #7e22ce;
-            color: white;
-            padding: 5px 40px;
-            font-size: 0.75em;
-            font-weight: 700;
-            transform: rotate(45deg);
-        }
-
-        .pricing-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
-        }
-
-        .pricing-card h3 {
-            font-size: 1.8em;
-            color: #1e3c72;
-            margin-bottom: 15px;
-        }
-
-        .price {
-            font-size: 3em;
-            color: #7e22ce;
-            font-weight: 700;
-            margin: 20px 0;
-        }
-
-        .price-note {
-            color: #999;
-            font-size: 0.9em;
-            margin-bottom: 30px;
-        }
-
-        .features-list {
-            list-style: none;
-            margin: 30px 0;
-            text-align: left;
-        }
-
-        .features-list li {
-            padding: 12px 0;
-            color: #666;
-            border-bottom: 1px solid #f0f0f0;
-        }
-
-        .features-list li:before {
-            content: '✓';
-            color: #7e22ce;
-            font-weight: bold;
-            margin-right: 10px;
-        }
-
-        .cta-button {
-            display: inline-block;
-            background: linear-gradient(135deg, #1e3c72, #7e22ce);
-            color: white;
-            padding: 15px 40px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            margin-top: 20px;
-            border: none;
-            cursor: pointer;
-            font-size: 1em;
-        }
-
-        .cta-button:hover {
-            transform: scale(1.05);
-            box-shadow: 0 10px 25px rgba(126,34,206,0.3);
-        }
-
-        .testimonial-section {
-            padding: 80px 20px;
-            background: white;
-        }
-
-        .testimonial {
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-            padding: 40px;
-            background: #f9fafb;
-            border-radius: 20px;
-            border-left: 5px solid #7e22ce;
-        }
-
-        .testimonial-text {
-            font-size: 1.3em;
-            font-style: italic;
-            color: #444;
-            margin-bottom: 20px;
-            line-height: 1.8;
-        }
-
-        .testimonial-author {
-            font-weight: 600;
-            color: #1e3c72;
-        }
-
-        .footer-cta {
-            background: linear-gradient(135deg, #1e3c72 0%, #7e22ce 100%);
-            color: white;
-            padding: 80px 20px;
-            text-align: center;
-        }
-
-        .footer-cta h2 {
-            font-size: 2.5em;
-            margin-bottom: 30px;
-        }
-
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2.5em;
-            }
-
-            .tagline {
-                font-size: 1.2em;
-            }
-
-            .pricing-card.featured {
-                transform: scale(1);
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive Coaching for Global Impact Leaders</title>
+<meta name="description" content="Strategic coaching for Senior Executives and Mid-Career Emerging Leaders in international organizations.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Figtree:wght@300..900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}
+a.btn:hover{filter:brightness(0.95)}
+a:focus-visible{outline:3px solid #EEAE4C;outline-offset:3px}
+</style>
 </head>
 <body>
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Elevate Your Leadership</h1>
-            <p class="tagline">Transform challenges into breakthroughs with personalized executive coaching</p>
-            <a href="#pricing" class="cta-primary">Start Your Journey</a>
-        </div>
-    </section>
+<div style="width:100%;box-sizing:border-box;background:#F6F1E8;color:#54463D;font-family:Figtree,sans-serif;font-size:18px;line-height:1.65">
 
-    <div class="container">
-        <div class="value-prop">
-            <h2>Unlock Your Full Potential</h2>
-            <p>As an executive, you face complex challenges that require more than just experience—they demand strategic insight, emotional intelligence, and decisive action. I partner with senior leaders to accelerate growth, enhance performance, and create lasting impact.</p>
-        </div>
-
-        <div class="benefits">
-            <div class="benefit-card">
-                <div class="benefit-icon">🎯</div>
-                <h3>Strategic Clarity</h3>
-                <p>Cut through complexity and gain crystal-clear focus on what truly matters. Develop actionable strategies that align with your vision and drive measurable results.</p>
-            </div>
-
-            <div class="benefit-card">
-                <div class="benefit-icon">🚀</div>
-                <h3>Accelerated Growth</h3>
-                <p>Fast-track your leadership development with proven frameworks and personalized guidance. Navigate transitions confidently and expand your sphere of influence.</p>
-            </div>
-
-            <div class="benefit-card">
-                <div class="benefit-icon">💡</div>
-                <h3>Enhanced Decision-Making</h3>
-                <p>Strengthen your executive presence and decision-making capabilities. Develop the confidence to make bold moves while managing risk effectively.</p>
-            </div>
-
-            <div class="benefit-card">
-                <div class="benefit-icon">🤝</div>
-                <h3>Team & Culture Impact</h3>
-                <p>Build high-performing teams and foster a culture of excellence. Learn to inspire, motivate, and lead through change with authenticity and purpose.</p>
-            </div>
-
-            <div class="benefit-card">
-                <div class="benefit-icon">⚖️</div>
-                <h3>Work-Life Integration</h3>
-                <p>Achieve sustainable success without burnout. Create strategies that honor your personal values while delivering professional excellence.</p>
-            </div>
-
-            <div class="benefit-card">
-                <div class="benefit-icon">🎓</div>
-                <h3>Personalized Approach</h3>
-                <p>Every leader is unique. Receive customized coaching that addresses your specific challenges, goals, and organizational context.</p>
-            </div>
-        </div>
+  <!-- Top bar -->
+  <div style="background:#0B2638;color:#F6F1E8">
+    <div style="max-width:1100px;margin:0 auto;padding:20px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+      <div style="font-family:'DM Serif Display',serif;font-size:24px;color:#F6F1E8">Bunmi Otegbade</div>
+      <a class="btn" href="https://calendly.com/boteg/executive-coach-discovery" target="_blank" rel="noopener" style="display:inline-block;padding:12px 22px;border:1px solid #EEAE4C;border-radius:12px;color:#EEAE4C;font-weight:600;font-size:16px;text-decoration:none">Book a discovery session</a>
     </div>
+  </div>
 
-    <section class="pricing-section" id="pricing">
-        <div class="pricing-header">
-            <h2>Choose Your Coaching Journey</h2>
-            <p style="font-size: 1.1em; color: #666; max-width: 600px; margin: 0 auto;">Whether you're exploring coaching or ready to commit to transformation, there's an option designed for you.</p>
+  <!-- Hero -->
+  <div style="background:#0B2638;color:#F6F1E8">
+    <div style="max-width:1100px;margin:0 auto;padding:96px 24px 112px;text-align:center">
+      <h1 style="margin:0 0 28px;font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(36px,5.4vw,68px);line-height:1.12;color:#FFFFFF">Not Another Career Plan.<br>What are you putting into the world?</h1>
+      <p style="margin:0 auto;max-width:760px;font-size:clamp(18px,2vw,22px);font-weight:400;line-height:1.6;color:#D5DEE5">Strategic coaching for Senior Executives and Mid-Career Emerging Leaders in international organizations who need clarity for personal, institutional and societal impact.</p>
+    </div>
+  </div>
+
+  <!-- The Work We Do Together -->
+  <div style="background:#F6F1E8">
+    <div style="max-width:1100px;margin:0 auto;padding:96px 24px 40px">
+      <h2 style="margin:0 0 56px;text-align:center;font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(30px,3.6vw,44px);line-height:1.2;color:#0B2638">The Work We Do Together</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:32px">
+        <div style="flex:1 1 300px;min-width:0;box-sizing:border-box;background:#FFFFFF;border:1px solid rgba(84,70,61,0.18);border-radius:16px;padding:36px">
+          <h3 style="margin:0 0 14px;font-family:'DM Serif Display',serif;font-weight:400;font-size:26px;line-height:1.25;color:#0B2638">From Invisible to Linchpin</h3>
+          <p style="margin:0;font-size:17px">Your expertise matters only when it's seen. We craft your visibility strategy: not self-promotion, but strategic positioning that makes your influence inevitable within multicultural, multilateral contexts.</p>
         </div>
-
-        <div class="pricing-cards">
-            <div class="pricing-card">
-                <h3>Discovery Call</h3>
-                <div class="price">Free</div>
-                <p class="price-note">30-minute consultation</p>
-                <ul class="features-list">
-                    <li>Discuss your challenges</li>
-                    <li>Explore coaching fit</li>
-                    <li>Define potential goals</li>
-                    <li>No obligation</li>
-                </ul>
-                <a href="#" class="cta-button" onclick="bookSession('discovery'); return false;">Schedule Free Call</a>
-            </div>
-
-            <div class="pricing-card">
-                <h3>Single Session</h3>
-                <div class="price">$350</div>
-                <p class="price-note">per hour</p>
-                <ul class="features-list">
-                    <li>One-on-one coaching</li>
-                    <li>Focused problem-solving</li>
-                    <li>Actionable insights</li>
-                    <li>Follow-up resources</li>
-                    <li>Perfect for specific challenges</li>
-                </ul>
-                <a href="#" class="cta-button" onclick="bookSession('single'); return false;">Book Single Session</a>
-            </div>
-
-            <div class="pricing-card featured">
-                <h3>Transformation Package</h3>
-                <div class="price">$2,800</div>
-                <p class="price-note">10 sessions | Save $700</p>
-                <ul class="features-list">
-                    <li>10 hours of coaching</li>
-                    <li>Comprehensive assessment</li>
-                    <li>Custom development plan</li>
-                    <li>Email support between sessions</li>
-                    <li>Progress tracking & accountability</li>
-                    <li>Resource library access</li>
-                </ul>
-                <a href="#" class="cta-button" onclick="bookSession('package'); return false;">Start Transformation</a>
-            </div>
+        <div style="flex:1 1 300px;min-width:0;box-sizing:border-box;background:#FFFFFF;border:1px solid rgba(84,70,61,0.18);border-radius:16px;padding:36px">
+          <h3 style="margin:0 0 14px;font-family:'DM Serif Display',serif;font-weight:400;font-size:26px;line-height:1.25;color:#0B2638">Institutional Wisdom</h3>
+          <p style="margin:0;font-size:17px">Learn the levers of institutional change: building coalitions across cultures, navigating bureaucratic complexity, and creating momentum for the transformation you envision.</p>
         </div>
-    </section>
-
-    <section class="testimonial-section">
-        <div class="container">
-            <div class="testimonial">
-                <p class="testimonial-text">"The coaching experience was transformational. Within three months, I gained clarity on my leadership style, rebuilt trust with my team, and successfully navigated the most challenging restructuring of my career. The ROI has been immeasurable."</p>
-                <p class="testimonial-author">— Sarah Chen, VP of Operations, Fortune 500 Technology Company</p>
-            </div>
+        <div style="flex:1 1 300px;min-width:0;box-sizing:border-box;background:#FFFFFF;border:1px solid rgba(84,70,61,0.18);border-radius:16px;padding:36px">
+          <h3 style="margin:0 0 14px;font-family:'DM Serif Display',serif;font-weight:400;font-size:26px;line-height:1.25;color:#0B2638">Architecture, Not Planning</h3>
+          <p style="margin:0;font-size:17px">Stop planning your next year. Design your next season with the rigor of a strategy consultant and the wisdom of someone who knows life doesn't fit in quarterly increments.</p>
         </div>
-    </section>
+      </div>
 
-    <section class="testimonial-section">
-        <div class="container">
-            <div class="testimonial">
-                <p class="testimonial-text">"The coaching experience was transformational. Within three months, I gained clarity on my leadership style, rebuilt trust with my team, and successfully navigated the most challenging restructuring of my career. The ROI has been immeasurable."</p>
-                <p class="testimonial-author">— Dennis Henderson, Chief Product Officer, Global Foundation</p>
-            </div>
+      <div style="margin:72px 0;padding:48px 40px;background:#0B2638;border-radius:16px;text-align:center">
+        <p style="margin:0 auto;max-width:820px;font-family:'DM Serif Display',serif;font-style:italic;font-size:clamp(22px,2.6vw,30px);line-height:1.45;color:#F6F1E8">"Most coaching helps you climb the ladder faster. I help you question which building the ladder is leaning against—and sometimes, build an entirely new structure."</p>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:32px">
+        <div style="flex:1 1 300px;min-width:0;box-sizing:border-box;background:#FFFFFF;border:1px solid rgba(84,70,61,0.18);border-radius:16px;padding:36px">
+          <h3 style="margin:0 0 14px;font-family:'DM Serif Display',serif;font-weight:400;font-size:26px;line-height:1.25;color:#0B2638">Life Course, Not Career Path</h3>
+          <p style="margin:0;font-size:17px">Your career is a subset of your life, not the other way around. What does fulfillment actually mean to you? What relationships, impact, growth, and balance do you you need? Then we reverse-engineer your professional trajectory from there.</p>
         </div>
-    </section>
+        <div style="flex:1 1 300px;min-width:0;box-sizing:border-box;background:#FFFFFF;border:1px solid rgba(84,70,61,0.18);border-radius:16px;padding:36px">
+          <h3 style="margin:0 0 14px;font-family:'DM Serif Display',serif;font-weight:400;font-size:26px;line-height:1.25;color:#0B2638">Accountability with Depth</h3>
+          <p style="margin:0;font-size:17px">We'll create systems that hold you accountable to the future you're committed to.&nbsp;</p>
+        </div>
+        <div style="flex:1 1 300px;min-width:0;box-sizing:border-box;background:#FFFFFF;border:1px solid rgba(84,70,61,0.18);border-radius:16px;padding:36px">
+          <h3 style="margin:0 0 14px;font-family:'DM Serif Display',serif;font-weight:400;font-size:26px;line-height:1.25;color:#0B2638">Strategic, Not Tactical</h3>
+          <p style="margin:0;font-size:17px">We approach your leadership with the same analytical rigor applied to organizational transformation: identifying leverage points, mapping stakeholder ecosystems, stress-testing assumptions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
-    <section class="footer-cta">
-        <h2>Ready to Transform Your Leadership?</h2>
-        <p style="font-size: 1.2em; margin-bottom: 40px; opacity: 0.95;">Let's have a conversation about your goals and how coaching can help you achieve them.</p>
-        <a href="#pricing" class="cta-primary">Get Started Today</a>
-    </section>
+  <!-- Who This Is For -->
+  <div style="background:#E9F1F7">
+    <div style="max-width:1100px;margin:0 auto;padding:96px 24px">
+      <h2 style="margin:0 0 28px;text-align:center;font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(30px,3.6vw,44px);line-height:1.2;color:#0B2638">Who This Is For</h2>
+      <p style="margin:0 auto 56px;max-width:760px;text-align:center;font-size:20px">Senior Executives and Mid-Career professionals in international organizations, multilateral institutions, and global foundations who have proven their competence and are ready to expand their influence within their institutions and in their own lives.</p>
+      <p style="margin:0 auto;max-width:820px;padding:44px 0;border-top:1px solid rgba(84,70,61,0.3);border-bottom:1px solid rgba(84,70,61,0.3);text-align:center;font-family:'DM Serif Display',serif;font-style:italic;font-size:clamp(20px,2.3vw,26px);line-height:1.5;color:#0B2638">You've mastered exceptional delivery of work. Now you're navigating politics, culture, and competing mandates. You're wondering: How do I create change in systems designed for stability? How do I build a career of impact without sacrificing everything else that matters? Where does my purpose fit? Are my interests competing with my career?</p>
+    </div>
+  </div>
 
-    <script>
-        function bookSession(type) {
-            const messages = {
-                discovery: 'Thank you for your interest in a free discovery call! In a real implementation, this would open a calendar scheduling tool (like Calendly) or contact form.',
-                single: 'Ready to book a single session! In a real implementation, this would connect to your booking and payment system.',
-                package: 'Excellent choice! The Transformation Package offers the best value. In a real implementation, this would direct you to checkout.'
-            };
-            
-            alert(messages[type] + '\n\nFor now, you can integrate with:\n• Calendly for scheduling\n• Stripe for payments\n• Your preferred booking system');
-        }
+  <!-- Who I Am -->
+  <div style="background:#F6F1E8">
+    <div style="max-width:1100px;margin:0 auto;padding:96px 24px">
+      <h2 style="margin:0 0 48px;text-align:center;font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(30px,3.6vw,44px);line-height:1.2;color:#0B2638">Who I Am</h2>
+      <div style="max-width:800px;margin:0 auto;font-size:19px;line-height:1.75">
+        <p style="margin:0 0 22px">I'm <strong>Bunmi Otegbade</strong>, and I've spent two decades at the intersection of systems change, technology, and human potential—building businesses, leading global initiatives, and translating complex research into tangible social impact.</p>
+        <p style="margin:0 0 22px">My path has taken me from <strong>network engineering to management consulting at KPMG</strong> (where I advised Africa's largest companies across five countries), to <strong>founding two social enterprises</strong> that developed pathways out of poverty for thousands of youth in Africa and beyond. I've been a <strong>Senior Research Scholar at Princeton</strong>, exploring political economy and innovation in developing nations, and I currently lead <strong>global strategy at Ashoka</strong>, building a global movement while exploring technology and society.</p>
+        <div style="margin:40px 0;padding:28px 32px;background:#FFFFFF;border:1px solid rgba(84,70,61,0.18);border-radius:16px;font-size:18px"><strong>What makes my approach different:</strong> I combine the analytical precision of management consulting, the systems thinking of academic research, the practical wisdom of building businesses from scratch in challenging contexts, and the strategic vision of leading movements across continents.</div>
+        <p style="margin:0 0 22px">I've worked across <strong>Nigeria, Kenya, Ghana, Côte d'Ivoire, South Africa, Brazil, Indonesia, and the United States</strong>. I understand what it means to navigate multiple cultural contexts, to build influence without formal authority, to create change within bureaucratic structures, and to maintain personal integrity while operating in complex institutional environments.</p>
+        <p style="margin:0">My technical background spans <strong>machine learning, network theory, sustainable finance, and technology products</strong>. I've published research on AI applications in agriculture, built AI systems for social impact measurement, and invested in responsible AI companies. But what matters most is how I translate technical complexity into human impact—and help my clients do the same.</p>
+      </div>
 
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                const href = this.getAttribute('href');
-                if (href !== '#') {
-                    e.preventDefault();
-                    document.querySelector(href).scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
+      <h3 style="margin:80px 0 32px;text-align:center;font-family:'DM Serif Display',serif;font-weight:400;font-size:32px;line-height:1.25;color:#0B2638">Track Record</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:24px">
+        <div style="flex:1 1 280px;min-width:0;box-sizing:border-box;padding:28px;background:#FFFFFF;border:1px solid rgba(84,70,61,0.18);border-radius:16px;text-align:center">
+          <div style="font-family:'DM Serif Display',serif;font-size:22px;line-height:1.3;color:#0B2638">Senior Director, Ashoka</div>
+          <div style="margin-top:8px;font-size:16px">Leading global youth &amp; technology strategy</div>
+        </div>
+        <div style="flex:1 1 280px;min-width:0;box-sizing:border-box;padding:28px;background:#FFFFFF;border:1px solid rgba(84,70,61,0.18);border-radius:16px;text-align:center">
+          <div style="font-family:'DM Serif Display',serif;font-size:22px;line-height:1.3;color:#0B2638">Princeton University</div>
+          <div style="margin-top:8px;font-size:16px">Senior Research Scholar, Public Policy</div>
+        </div>
+        <div style="flex:1 1 280px;min-width:0;box-sizing:border-box;padding:28px;background:#FFFFFF;border:1px solid rgba(84,70,61,0.18);border-radius:16px;text-align:center">
+          <div style="font-family:'DM Serif Display',serif;font-size:22px;line-height:1.3;color:#0B2638">Founded Two Social Enterprises</div>
+          <div style="margin-top:8px;font-size:16px">Impacting 50k+ youth across Africa</div>
+        </div>
+        <div style="flex:1 1 280px;min-width:0;box-sizing:border-box;padding:28px;background:#FFFFFF;border:1px solid rgba(84,70,61,0.18);border-radius:16px;text-align:center">
+          <div style="font-family:'DM Serif Display',serif;font-size:22px;line-height:1.3;color:#0B2638">KPMG Senior Consultant</div>
+          <div style="margin-top:8px;font-size:16px">Strategy for Africa's largest companies</div>
+        </div>
+        <div style="flex:1 1 280px;min-width:0;box-sizing:border-box;padding:28px;background:#FFFFFF;border:1px solid rgba(84,70,61,0.18);border-radius:16px;text-align:center">
+          <div style="font-family:'DM Serif Display',serif;font-size:22px;line-height:1.3;color:#0B2638">AI &amp; ML Researcher</div>
+          <div style="margin-top:8px;font-size:16px">Published work, investor in responsible AI</div>
+        </div>
+        <div style="flex:1 1 280px;min-width:0;box-sizing:border-box;padding:28px;background:#FFFFFF;border:1px solid rgba(84,70,61,0.18);border-radius:16px;text-align:center">
+          <div style="font-family:'DM Serif Display',serif;font-size:22px;line-height:1.3;color:#0B2638">Multiple Awards</div>
+          <div style="margin-top:8px;font-size:16px">KPMG Chairman's Award, Future Africa Award</div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-        // Add intersection observer for scroll animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
+  <!-- Core Domains of Expertise -->
+  <div style="background:#E9F1F7">
+    <div style="max-width:1100px;margin:0 auto;padding:96px 24px">
+      <h2 style="margin:0 0 56px;text-align:center;font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(30px,3.6vw,44px);line-height:1.2;color:#0B2638">Core Domains of Expertise</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:24px">
+        <div style="flex:1 1 240px;min-width:0;box-sizing:border-box;padding:28px;background:#FFFFFF;border:1px solid rgba(84,70,61,0.18);border-radius:16px">
+          <h4 style="margin:0 0 8px;font-size:18px;font-weight:700;color:#0B2638">Strategic Planning</h4>
+          <p style="margin:0;font-size:16px">Management consulting methodology applied to your career and institutional influence</p>
+        </div>
+        <div style="flex:1 1 240px;min-width:0;box-sizing:border-box;padding:28px;background:#FFFFFF;border:1px solid rgba(84,70,61,0.18);border-radius:16px">
+          <h4 style="margin:0 0 8px;font-size:18px;font-weight:700;color:#0B2638">Systems Change</h4>
+          <p style="margin:0;font-size:16px">Building movements, enterprises, and systems that create lasting change</p>
+        </div>
+        <div style="flex:1 1 240px;min-width:0;box-sizing:border-box;padding:28px;background:#FFFFFF;border:1px solid rgba(84,70,61,0.18);border-radius:16px">
+          <h4 style="margin:0 0 8px;font-size:18px;font-weight:700;color:#0B2638">Network Theory &amp; Ecosystems</h4>
+          <p style="margin:0;font-size:16px">Understanding how influence flows through complex organizational systems</p>
+        </div>
+        <div style="flex:1 1 240px;min-width:0;box-sizing:border-box;padding:28px;background:#FFFFFF;border:1px solid rgba(84,70,61,0.18);border-radius:16px">
+          <h4 style="margin:0 0 8px;font-size:18px;font-weight:700;color:#0B2638">Technology &amp; AI</h4>
+          <p style="margin:0;font-size:16px">Navigating the intersection of innovation, ethics, and institutional change</p>
+        </div>
+        <div style="flex:1 1 240px;min-width:0;box-sizing:border-box;padding:28px;background:#FFFFFF;border:1px solid rgba(84,70,61,0.18);border-radius:16px">
+          <h4 style="margin:0 0 8px;font-size:18px;font-weight:700;color:#0B2638">Multicultural Leadership</h4>
+          <p style="margin:0;font-size:16px">Operating effectively across cultural contexts and building global coalitions</p>
+        </div>
+        <div style="flex:1 1 240px;min-width:0;box-sizing:border-box;padding:28px;background:#FFFFFF;border:1px solid rgba(84,70,61,0.18);border-radius:16px">
+          <h4 style="margin:0 0 8px;font-size:18px;font-weight:700;color:#0B2638">Youth Development &amp; Education</h4>
+          <p style="margin:0;font-size:16px">Understanding human potential and designing pathways for growth</p>
+        </div>
+        <div style="flex:1 1 240px;min-width:0;box-sizing:border-box;padding:28px;background:#FFFFFF;border:1px solid rgba(84,70,61,0.18);border-radius:16px">
+          <h4 style="margin:0 0 8px;font-size:18px;font-weight:700;color:#0B2638">Sustainable Finance &amp; Impact</h4>
+          <p style="margin:0;font-size:16px">Aligning financial systems with social and environmental outcomes</p>
+        </div>
+        <div style="flex:1 1 240px;min-width:0;box-sizing:border-box;padding:28px;background:#FFFFFF;border:1px solid rgba(84,70,61,0.18);border-radius:16px">
+          <h4 style="margin:0 0 8px;font-size:18px;font-weight:700;color:#0B2638">Research Translation</h4>
+          <p style="margin:0;font-size:16px">Turning complex ideas into practical action and measurable results</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
+  <!-- Client Impact -->
+  <div style="background:#F6F1E8">
+    <div style="max-width:1100px;margin:0 auto;padding:96px 24px">
+      <h2 style="margin:0 0 20px;text-align:center;font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(30px,3.6vw,44px);line-height:1.2;color:#0B2638">Client Impact</h2>
+      <p style="margin:0 0 28px;text-align:center;font-size:20px">Leaders I've worked with have:</p>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:0 auto 64px;max-width:900px">
+        <div style="padding:12px 20px;background:#FFFFFF;border:1px solid rgba(84,70,61,0.3);border-radius:999px;font-size:16px;font-weight:500">Successfully navigated major organizational transformations</div>
+        <div style="padding:12px 20px;background:#FFFFFF;border:1px solid rgba(84,70,61,0.3);border-radius:999px;font-size:16px;font-weight:500">Secured promotions and expanded their sphere of influence</div>
+        <div style="padding:12px 20px;background:#FFFFFF;border:1px solid rgba(84,70,61,0.3);border-radius:999px;font-size:16px;font-weight:500">Built and scaled high-performing teams</div>
+        <div style="padding:12px 20px;background:#FFFFFF;border:1px solid rgba(84,70,61,0.3);border-radius:999px;font-size:16px;font-weight:500">Launched new ventures and strategic initiatives</div>
+        <div style="padding:12px 20px;background:#FFFFFF;border:1px solid rgba(84,70,61,0.3);border-radius:999px;font-size:16px;font-weight:500">Achieved greater clarity, confidence, and work-life balance</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:32px">
+        <figure style="flex:1 1 300px;min-width:0;box-sizing:border-box;margin:0;padding:36px;background:#FFFFFF;border:1px solid rgba(84,70,61,0.18);border-radius:16px">
+          <blockquote style="margin:0 0 20px;font-family:'DM Serif Display',serif;font-size:26px;line-height:1.35;color:#0B2638">"Three years in, and BO is the best coach I've worked with."</blockquote>
+          <figcaption style="font-size:16px"><strong>Isabelle G.</strong><br>Project Manager, European Development Agency<br>Stockholm, SE</figcaption>
+        </figure>
+        <figure style="flex:1 1 300px;min-width:0;box-sizing:border-box;margin:0;padding:36px;background:#FFFFFF;border:1px solid rgba(84,70,61,0.18);border-radius:16px">
+          <blockquote style="margin:0 0 20px;font-family:'DM Serif Display',serif;font-size:26px;line-height:1.35;color:#0B2638">"Our sessions force me to view myself and my work in totality."</blockquote>
+          <figcaption style="font-size:16px"><strong>Dr. C.</strong><br>Program Manager, Global Development Foundation<br>Kigali, RW</figcaption>
+        </figure>
+        <figure style="flex:1 1 300px;min-width:0;box-sizing:border-box;margin:0;padding:36px;background:#FFFFFF;border:1px solid rgba(84,70,61,0.18);border-radius:16px">
+          <blockquote style="margin:0 0 20px;font-family:'DM Serif Display',serif;font-size:26px;line-height:1.35;color:#0B2638">"Worked hard to have BO as my official coach through work."</blockquote>
+          <figcaption style="font-size:16px"><strong>Pauline M.</strong><br>Chief of Staff, Big Tech Corporation<br>San Francisco, US</figcaption>
+        </figure>
+      </div>
 
-        document.querySelectorAll('.benefit-card, .pricing-card').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
-            el.style.transition = 'all 0.6s ease-out';
-            observer.observe(el);
-        });
-    </script>
+      <div style="margin:72px auto 0;max-width:900px;text-align:center">
+        <p style="margin:0 0 16px;font-size:14px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#54463D">My clients have worked at institutions including</p>
+        <ul style="margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px 36px;justify-content:center;font-family:'DM Serif Display',serif;font-size:20px;line-height:1.3;color:#54463D">
+          <li>Princeton University</li>
+          <li>Microsoft</li>
+          <li>Rockefeller Foundation</li>
+          <li>Mastercard Foundation</li>
+        </ul>
+        <p style="margin:18px auto 0;max-width:640px;font-size:13px;line-height:1.5;color:#54463D">Individual coaching engagements only. These organizations are not my clients and have not endorsed this service.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ready to Get Started -->
+  <div style="background:#0B2638;color:#F6F1E8">
+    <div style="max-width:1100px;margin:0 auto;padding:104px 24px">
+      <h2 style="margin:0 0 56px;text-align:center;font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(32px,4vw,52px);line-height:1.15;color:#FFFFFF">Ready to Get Started?</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:24px;margin-bottom:56px">
+        <div style="flex:1 1 280px;min-width:0;box-sizing:border-box;padding:32px;border:1px solid rgba(246,241,232,0.3);border-radius:16px">
+          <div style="margin-bottom:12px;font-size:15px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#EEAE4C">Step 1</div>
+          <p style="margin:0;font-size:18px;color:#F6F1E8">Schedule a complimentary 30-minute discovery session to explore how coaching can serve your goals.</p>
+        </div>
+        <div style="flex:1 1 280px;min-width:0;box-sizing:border-box;padding:32px;border:1px solid rgba(246,241,232,0.3);border-radius:16px">
+          <div style="margin-bottom:12px;font-size:15px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#EEAE4C">Step 2</div>
+          <p style="margin:0;font-size:18px;color:#F6F1E8">Based on our conversation, we'll design the right coaching engagement for your needs.</p>
+        </div>
+        <div style="flex:1 1 280px;min-width:0;box-sizing:border-box;padding:32px;border:1px solid rgba(246,241,232,0.3);border-radius:16px">
+          <div style="margin-bottom:12px;font-size:15px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#EEAE4C">Step 3</div>
+          <p style="margin:0;font-size:18px;color:#F6F1E8">Begin your transformation journey with clarity, support, and accountability.</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-bottom:32px">
+        <a class="btn" href="https://calendly.com/boteg/executive-coach-discovery" target="_blank" rel="noopener" style="display:inline-block;padding:18px 36px;background:#EEAE4C;border:1px solid #EEAE4C;border-radius:12px;color:#0B2638;font-size:18px;font-weight:700;text-decoration:none">Book Your Discovery Session</a>
+        <a class="btn" href="intake.html" style="display:inline-block;padding:18px 36px;border:1px solid #F6F1E8;border-radius:12px;color:#F6F1E8;font-size:18px;font-weight:600;text-decoration:none">Start Your Intake</a>
+      </div>
+      <p style="margin:0 0 40px;text-align:center;font-size:18px;color:#D5DEE5">Questions? Book a Discovery Session.</p>
+      <p style="margin:0 auto;max-width:700px;text-align:center;font-family:'DM Serif Display',serif;font-style:italic;font-size:clamp(22px,2.6vw,30px);line-height:1.45;color:#FFFFFF">Clarity is the most important investment you can make in yourself. Let's talk!</p>
+    </div>
+  </div>
+
+</div>
 </body>
 </html>
